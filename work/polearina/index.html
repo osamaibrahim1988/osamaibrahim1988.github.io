@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness studio platform | Osama Ibrahim</title>
+<meta name="description" content="Booking, credits, shop, gift cards and courses for a fitness studio, with an AI admin that asks before risky actions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../../index.html">Osama Ibrahim</a>
+<nav aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../about.html">About</a><a href="../../resume.html">Resume</a><a href="../../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../../index.html#work">Work</a> / Fitness studio platform</p>
+<h1>Fitness studio platform</h1>
+<p class="lead">Booking, credits, shop, gift cards and courses for a fitness studio, with an AI admin that asks before risky actions.</p>
+<section><h2>Business problem</h2><p>A pole and fitness studio needed one system for class booking, passes, a shop and courses that the owner can run without a developer.</p></section>
+<section><h2>What I built</h2><ul><li>Class timetable and booking with waitlist, cancellation rules and check-in.</li><li>Credits and passes kept in a ledger, so every credit in or out can be traced.</li><li>Shop with cart, coupons, shipping, stock holds and invoices; gift cards; two-step refunds that cannot pay a customer twice.</li><li>Student area: bookings, courses, passes, orders, privacy export.</li><li>Admin panel, website built from 29 block types, sitemap and structured data.</li><li>An MCP server (a way for an AI assistant to use the system) with 41 tools; refunds, deletions and big price changes need owner approval.</li></ul><figure><svg class="diagram" viewBox="0 0 690 70" role="img" aria-label="Flow: Member then Booking then Credit ledger then Admin + AI tools"><rect x="0" y="10" width="150" height="50" rx="8"/><text x="75.0" y="40" text-anchor="middle">Member</text><path d="M154 35 h20 l-5 -5 m5 5 l-5 5"/><rect x="180" y="10" width="150" height="50" rx="8"/><text x="255.0" y="40" text-anchor="middle">Booking</text><path d="M334 35 h20 l-5 -5 m5 5 l-5 5"/><rect x="360" y="10" width="150" height="50" rx="8"/><text x="435.0" y="40" text-anchor="middle">Credit ledger</text><path d="M514 35 h20 l-5 -5 m5 5 l-5 5"/><rect x="540" y="10" width="150" height="50" rx="8"/><text x="615.0" y="40" text-anchor="middle">Admin + AI tools</text></svg><figcaption>How it works (simplified)</figcaption></figure></section>
+<section><h2>My role</h2><p>Lead engineer. I planned the system, directed AI builder agents on separate branches, reviewed and merged every change, and ran the full test suite before each merge.</p></section>
+<section><h2>Tech</h2><p>Laravel 13, Filament 5, PHP, MySQL, Alpine, PHPUnit, MCP</p></section>
+<section><h2>Impact</h2><ul><li>560 automated tests passing, 5,701 assertions.</li><li>Code review found 38 issues (3 blockers); all blockers fixed with tests.</li><li>Browser test: 108 page loads clean, 103 links working.</li><li>141 database tables across 34 migrations.</li><li>Status: in build, test suite green. Launch date: {{STUDIO_LAUNCH_DATE}}.</li></ul><p class="note">Numbers as of {{METRICS_AS_OF_DATE}}.</p></section>
+<section><h2>What I would do next</h2><ul><li>Connect the live payment gateway and membership renewals.</li><li>Finish the remaining admin screens.</li><li>Publish a small public demo repo written from scratch that shows the same booking rules.</li></ul></section>
+<section><h2>Screens</h2><div class="shots"><div class="shot" role="img" aria-label="Screenshot placeholder: Public timetable with one full class showing waitlist (seeded demo data)">Screenshot needed: Public timetable with one full class showing waitlist (seeded demo data)</div><div class="shot" role="img" aria-label="Screenshot placeholder: Student dashboard with 2 upcoming bookings">Screenshot needed: Student dashboard with 2 upcoming bookings</div><div class="shot" role="img" aria-label="Screenshot placeholder: Test run summary showing 560 passed">Screenshot needed: Test run summary showing 560 passed</div></div></section>
+<p><a class="btn" href="../../index.html#work">Back to all work</a></p>
+</main>
+<footer class="wrap foot"><p>Osama Ibrahim. <a href="https://www.linkedin.com/in/osama-ibrahim-3019797a">LinkedIn</a> . <a href="mailto:osamaibrahim@thetestadvantage.com">Email</a></p></footer>
+</body>
+</html>
