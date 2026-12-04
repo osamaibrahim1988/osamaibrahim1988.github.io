@@ -42,3 +42,7 @@ figure{margin:20px 0}figcaption{color:var(--muted);font-size:.9rem}
 svg,img{max-width:100%;height:auto}
 .diagram{width:100%}
 body{overflow-wrap:anywhere}
+.decision,.incident{border-left:3px solid var(--accent);background:var(--card);color:var(--fg);padding:4px 14px;margin:14px 0;border-radius:0 8px 8px 0}
+.decision p,.incident p{margin:8px 0}
+.src{color:var(--muted);font-size:.9rem}
+.workwith{padding-left:20px}.workwith li{margin:10px 0}

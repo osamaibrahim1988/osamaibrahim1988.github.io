@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tutor portal and progress reports | Osama Ibrahim</title>
-<meta name="description" content="Classes, homework, live monitoring and automatic progress reports for tutors and parents.">
+<meta name="description" content="Classes, homework, live monitoring and automatic progress reports for tutors, parents and test-prep centers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,13 +19,16 @@
 <main id="main" class="wrap">
 <p class="crumb"><a href="../../index.html#work">Work</a> / Tutor portal and progress reports</p>
 <h1>Tutor portal and progress reports</h1>
-<p class="lead">Classes, homework, live monitoring and automatic progress reports for tutors and parents.</p>
-<section><h2>Business problem</h2><p>Tutors tracked homework and progress in chats and sheets. Parents had no clear view.</p></section>
-<section><h2>What I built</h2><ul><li>Tutor portal: classes, give work, results.</li><li>Live monitor to watch up to 30 students answer, with shared ink.</li><li>Automatic report after every 3 adaptive tests, to student and parent.</li><li>Attendance with join tracking and recap emails.</li><li>Parent and center views, each tutor sees only their own students.</li></ul></section>
+<p class="lead">Classes, homework, live monitoring and automatic progress reports for tutors, parents and test-prep centers.</p>
+<section><h2>The problem and the limits</h2><p>Tutors tracked homework and progress in chats and spreadsheets, and parents saw little of it.</p><p>Many tutors share one platform, so a tutor must never see another tutor&#x27;s students, and every line has to run on the server&#x27;s PHP 7.4.</p></section>
+<section><h2>What I built</h2><ul><li>Tutor portal: classes, give work, results.</li><li>Live monitor: watch up to 30 students answer, with shared ink.</li><li>Automatic report after every 3 adaptive tests, to the student and the parent.</li><li>Attendance with Google Meet join tracking and a recap email after each class.</li><li>Parent and center views, scoped to the tutor.</li></ul></section>
+<section><h2>Decisions</h2><div class="decision"><p><b>Chose:</b> Ownership checked on the server for every classroom action, with a 403 for anyone else.</p><p><b>Instead of:</b> Hiding other tutors&#x27; data in the interface.</p><p><b>Why:</b> Hidden is not protected: anyone can type another classroom&#x27;s address.</p></div><div class="decision"><p><b>Chose:</b> Progress reports launched in dry run.</p><p><b>Instead of:</b> Sending from day one.</p><p><b>Why:</b> Reports go to parents. The owner reviews a dry run&#x27;s rows before switching sending on.</p></div></section>
+<section><h2>What went wrong, and what changed</h2><div class="incident"><p><b>What happened:</b> A tutor subdomain check used a PHP 8 string function. On the server&#x27;s PHP 7 that is a fatal error.</p><p><b>What changed:</b> Replaced with the framework&#x27;s helper, which works on both.</p></div><div class="incident"><p><b>What happened:</b> Classroom status was saved as &#x27;Approved&#x27; in one place and &#x27;approved&#x27; in another. SQL ignored the case and PHP strict checks did not, so some students bounced off their class page.</p><p><b>What changed:</b> All writes are lowercase now, plus a one-time data fix.</p></div><div class="incident"><p><b>What happened:</b> Code sweeps found that the drill copy action lacked an ownership check, and that the tutor assistant&#x27;s scheduled endpoint failed on every call because it called a method nobody had written.</p><p><b>What changed:</b> Both fixed: the copy action uses the same ownership scope as the rest, and the missing method was built.</p></div></section>
+<section><h2>How I proved it works</h2><ul><li>Progress reports ran read-only against live data before launch. A database write listener recorded no writes.</li><li>20 report files, all lint-clean on PHP 7.4.33. Each report builds in 13 to 35 seconds.</li></ul></section>
+<section><h2>Results</h2><ul><li>First report run sized at about 52 reports: 41 SAT English and 11 SAT Math students due <span class="src">(read-only run, Dec 1, 2026)</span></li><li>Tutor portal shipped in three deployed packs of 34, 43 and 59 files <span class="src">(git log, Nov 2026)</span></li><li>Live monitor for up to 30 students at once <span class="src">(git log, Oct 2026)</span></li></ul><p class="note">Numbers as of December 2026. The source sits next to each one.</p></section>
 <section><h2>My role</h2><p>Founder-engineer.</p></section>
-<section><h2>Tech</h2><p>Laravel, PHP, MySQL, JavaScript</p></section>
-<section><h2>Impact</h2><ul><li>Reports go out automatically after every 3 adaptive tests.</li><li>Each tutor sees only their own students.</li></ul><p class="note">Numbers as of December 2026.</p></section>
-<section><h2>What I would do next</h2><ul><li>Parent reply button inside each report.</li></ul></section>
+<section><h2>Tech</h2><p>Laravel, PHP 7.4, MySQL, JavaScript, Google Meet</p></section>
+<section><h2>What I would do next</h2><ul><li>Test ACT reports on real data: only 5 completed ACT attempts exist site-wide so far.</li><li>A parent reply button inside each report.</li></ul></section>
 <section><h2>Screens</h2><div class="shots"><div class="shot" role="img" aria-label="Screenshot placeholder: Tutor class page with a test class">Screenshot needed: Tutor class page with a test class</div><div class="shot" role="img" aria-label="Screenshot placeholder: Sample progress report for the test student">Screenshot needed: Sample progress report for the test student</div></div></section>
 <p><a class="btn" href="../../index.html#work">Back to all work</a></p>
 </main>

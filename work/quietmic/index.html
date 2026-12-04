@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuietMic | Osama Ibrahim</title>
-<meta name="description" content="Free noise removal for any call app, running on the CPU with a tray icon.">
+<meta name="description" content="Free noise and echo removal for any call app. It runs on the CPU and sits in the tray.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,13 +19,16 @@
 <main id="main" class="wrap">
 <p class="crumb"><a href="../../index.html#work">Work</a> / QuietMic</p>
 <h1>QuietMic</h1>
-<p class="lead">Free noise removal for any call app, running on the CPU with a tray icon.</p>
-<section><h2>Business problem</h2><p>Paid noise-removal tools cost money every month; many laptops have no GPU.</p></section>
-<section><h2>What I built</h2><ul><li>Echo removal and a speech enhancement model (Apache-2.0).</li><li>Virtual audio cable so any call app can use the clean mic.</li><li>Offline, live, room and sleep tests.</li></ul></section>
+<p class="lead">Free noise and echo removal for any call app. It runs on the CPU and sits in the tray.</p>
+<section><h2>The problem and the limits</h2><p>Paid noise removal costs money every month, and many laptops have no GPU.</p></section>
+<section><h2>What I built</h2><ul><li>Echo removal (WebRTC AEC3) followed by a noise model, DPDFNet (Apache-2.0), running through ONNX on the CPU.</li><li>A virtual audio cable that any call app can pick as its microphone.</li><li>Optional cleaning of incoming call sound.</li><li>A tray icon, and it starts with Windows.</li></ul></section>
+<section><h2>Decisions</h2><div class="decision"><p><b>Chose:</b> A virtual cable between the mic and the call app.</p><p><b>Instead of:</b> A plugin per app.</p><p><b>Why:</b> Zoom, Meet and the rest all accept a microphone device, so one path covers every app.</p></div></section>
+
+<section><h2>How I proved it works</h2><ul><li>Four test scripts: offline engine, live, acoustic and sleep tests.</li></ul></section>
+<section><h2>Results</h2><ul><li>Runs on the CPU, no GPU needed <span class="src">(project README)</span></li><li>Working build; public repo not published yet</li></ul><p class="note">Numbers as of December 2026. The source sits next to each one.</p></section>
 <section><h2>My role</h2><p>Sole developer.</p></section>
-<section><h2>Tech</h2><p>Python, audio DSP, ONNX model, Windows audio</p></section>
-<section><h2>Impact</h2><ul><li>Runs on the CPU, no GPU needed.</li><li>Free and open source. Copyright Osama Ibrahim.</li></ul><p class="note">Numbers as of December 2026.</p></section>
-<section><h2>What I would do next</h2><ul><li>Public repo with installer and before/after audio clip.</li></ul></section>
+<section><h2>Tech</h2><p>Python, audio DSP, ONNX, Windows audio</p></section>
+<section><h2>What I would do next</h2><ul><li>Public repo with an installer and a before/after audio clip.</li></ul></section>
 <section><h2>Screens</h2><div class="shots"><div class="shot" role="img" aria-label="Screenshot placeholder: Tray icon menu">Screenshot needed: Tray icon menu</div><div class="shot" role="img" aria-label="Screenshot placeholder: Before/after waveform from a test recording">Screenshot needed: Before/after waveform from a test recording</div></div></section>
 <p><a class="btn" href="../../index.html#work">Back to all work</a></p>
 </main>

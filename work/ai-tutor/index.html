@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mr. O, AI tutor | Osama Ibrahim</title>
-<meta name="description" content="An AI tutor with a face and a voice that explains why an answer is right and gives a similar question.">
+<meta name="description" content="An AI tutor with a face and a voice. It explains why an answer is right, marks up the screen and offers a similar question.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,13 +19,16 @@
 <main id="main" class="wrap">
 <p class="crumb"><a href="../../index.html#work">Work</a> / Mr. O, AI tutor</p>
 <h1>Mr. O, AI tutor</h1>
-<p class="lead">An AI tutor with a face and a voice that explains why an answer is right and gives a similar question.</p>
-<section><h2>Business problem</h2><p>Students get stuck at night and on weekends when no tutor is around. A tutor cannot explain every missed question to every student.</p></section>
-<section><h2>What I built</h2><ul><li>A tutor character with face, voice and talk mode.</li><li>Explains the reasoning, draws on the screen and offers a similar practice question.</li><li>Step-by-step breakdowns for each missed question.</li><li>Per-feature AI model choice and per-student usage caps to control cost.</li></ul></section>
+<p class="lead">An AI tutor with a face and a voice. It explains why an answer is right, marks up the screen and offers a similar question.</p>
+<section><h2>The problem and the limits</h2><p>Students get stuck at night and on weekends, when no tutor is online, and one tutor cannot explain every missed question to every student.</p><p>The limits: the platform runs PHP 7.4, it uses one AI provider (DeepSeek), every student has a usage cap, and the answer key must never reach the browser during a test.</p></section>
+<section><h2>What I built</h2><ul><li>A tutor character with a face, a voice and a talk mode.</li><li>&#x27;Stuck?&#x27; and &#x27;Why?&#x27; help, pen marks on the screen, and &#x27;Try one like this&#x27; for a similar question.</li><li>Step-by-step breakdowns for each missed question.</li><li>An AI control page: model per feature, usage log, per-student caps.</li><li>Exam mode hides Mr. O, so a timed test feels like the exam.</li></ul></section>
+<section><h2>Decisions</h2><div class="decision"><p><b>Chose:</b> The browser gets the passage and the choices. When Mr. O needs the correct answer, the server adds it by question id.</p><p><b>Instead of:</b> Sending each question to the page with its key attached.</p><p><b>Why:</b> A key in the page source is an answer sheet for anyone who opens the browser&#x27;s developer tools.</p></div></section>
+<section><h2>What went wrong, and what changed</h2><div class="incident"><p><b>What happened:</b> After a rebuild, every AI chat call failed and all of Mr. O&#x27;s tools looked broken. The cause was one tool with no parameters: PHP encoded its empty parameter list as a JSON array, DeepSeek expects an object, and it rejected every request with a 400 error.</p><p><b>What changed:</b> A one-line fix sends an empty object for tools without parameters. All tools came back.</p></div><div class="incident"><p><b>What happened:</b> A pop-up call written for Bootstrap 5 threw an error on the live site, which runs Bootstrap 4, and took the question navigator down with it.</p><p><b>What changed:</b> Small helpers now open and close pop-ups on either Bootstrap version.</p></div></section>
+<section><h2>How I proved it works</h2><ul><li>Built and lint-checked on PHP 7.4.33, the server&#x27;s version.</li></ul></section>
+<section><h2>Results</h2><ul><li>Live inside the test room, lessons and dashboard <span class="src">(code and deploy log, Nov 2026)</span></li><li>Usage is not measured well yet. The older chat table holds 1,182 messages and has been idle since June 2026; newer AI tables are not counted <span class="src">(site database, Dec 4, 2026)</span></li></ul><p class="note">Numbers as of December 2026. The source sits next to each one.</p></section>
 <section><h2>My role</h2><p>Founder-engineer. Product design, prompt design, backend and front end.</p></section>
-<section><h2>Tech</h2><p>Laravel, PHP, JavaScript, text-to-speech, LLM APIs</p></section>
-<section><h2>Impact</h2><ul><li>Available to every student inside the practice loop.</li><li>Cost per chat kept under a cap set per student.</li></ul><p class="note">Numbers as of December 2026.</p></section>
-<section><h2>What I would do next</h2><ul><li>Measure score change for students who use the tutor against those who do not.</li><li>Add voice input on phones.</li></ul></section>
+<section><h2>Tech</h2><p>Laravel, PHP 7.4, JavaScript, text-to-speech, DeepSeek API</p></section>
+<section><h2>What I would do next</h2><ul><li>Count usage across all AI tables, then compare score change for students who use the tutor against those who do not.</li><li>Add voice input on phones.</li></ul></section>
 <section><h2>Screens</h2><div class="shots"><div class="shot" role="img" aria-label="Screenshot placeholder: Mr. O answering a sample question (test student account)">Screenshot needed: Mr. O answering a sample question (test student account)</div><div class="shot" role="img" aria-label="Screenshot placeholder: Drawing on screen during an explanation">Screenshot needed: Drawing on screen during an explanation</div></div></section>
 <p><a class="btn" href="../../index.html#work">Back to all work</a></p>
 </main>

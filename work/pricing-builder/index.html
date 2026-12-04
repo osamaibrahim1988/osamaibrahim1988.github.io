@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing page builder and experiments | Osama Ibrahim</title>
-<meta name="description" content="The owner builds pricing pages from blocks and A/B tests them by country, without code.">
+<meta name="description" content="The owner builds pricing pages from blocks and A/B tests them by country, with no developer and no deploy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,13 +19,16 @@
 <main id="main" class="wrap">
 <p class="crumb"><a href="../../index.html#work">Work</a> / Pricing page builder and experiments</p>
 <h1>Pricing page builder and experiments</h1>
-<p class="lead">The owner builds pricing pages from blocks and A/B tests them by country, without code.</p>
-<section><h2>Business problem</h2><p>Every pricing change needed a developer, so tests were rare.</p></section>
-<section><h2>What I built</h2><ul><li>Block-based pricing page editor with draft, preview and publish.</li><li>A/B experiments with stats and a winner switch.</li><li>Country targeting and regional prices with a USD fallback.</li><li>Revision history and one-click restore.</li></ul></section>
+<p class="lead">The owner builds pricing pages from blocks and A/B tests them by country, with no developer and no deploy.</p>
+<section><h2>The problem and the limits</h2><p>Every pricing change needed a developer and a deploy, so tests were rare.</p><p>Visitors come from 190+ countries, and one US price does not fit all of them.</p></section>
+<section><h2>What I built</h2><ul><li>Block-based pricing page editor with draft, preview and publish.</li><li>A/B experiments with stats and a winner switch.</li><li>Country targeting and regional prices, with a USD fallback if anything fails.</li><li>Revision history with restore, and AI-assistant tools with dry run on by default.</li></ul></section>
+<section><h2>Decisions</h2><div class="decision"><p><b>Chose:</b> The short layout, plan cards right under the headline, as the default page.</p><p><b>Instead of:</b> Three longer variants.</p><p><b>Why:</b> It led an August to October 2026 test. I recorded that the gap was not statistically significant, so the builder keeps testing layouts.</p></div><div class="decision"><p><b>Chose:</b> Pack files built on copies pulled from the live server.</p><p><b>Instead of:</b> My local mirror of the code.</p><p><b>Why:</b> The live AI-tool server file had a hook the mirror lacked. Shipping the mirror copy would have removed it.</p></div></section>
+<section><h2>What went wrong, and what changed</h2><div class="incident"><p><b>What happened:</b> The trial callout on both pricing pages in a test said &#x27;3 days&#x27; while the real trial was 1 day. The length was typed into the copy by hand.</p><p><b>What changed:</b> Page text now reads the trial length from the trial setting, and no page types a trial length by hand.</p></div></section>
+<section><h2>How I proved it works</h2><ul><li>After the first pack went live: HTTP 200, the test arms rotated, and each visitor&#x27;s assignment reached the analytics payload.</li><li>Drafts and revisions mean a bad publish is one restore away.</li></ul></section>
+<section><h2>Results</h2><ul><li>Country pricing live since Aug 8, 2026 <span class="src">(first regional price row, site database)</span></li><li>Pricing changes no longer need a developer or a deploy <span class="src">(builder live, Oct 2026)</span></li><li>A new layout test (short page against a guided tour page) started Oct 24, 2026 <span class="src">(pricing notes)</span></li></ul><p class="note">Numbers as of December 2026. The source sits next to each one.</p></section>
 <section><h2>My role</h2><p>Founder-engineer.</p></section>
-<section><h2>Tech</h2><p>Laravel, PHP, MySQL, JavaScript</p></section>
-<section><h2>Impact</h2><ul><li>Pricing changes no longer need a developer or a deploy.</li><li>Country pricing live since August 2026.</li></ul><p class="note">Numbers as of December 2026.</p></section>
-<section><h2>What I would do next</h2><ul><li>Auto-stop experiments when results are clear.</li></ul></section>
+<section><h2>Tech</h2><p>Laravel, PHP 7.4, MySQL, JavaScript, PostHog</p></section>
+<section><h2>What I would do next</h2><ul><li>Show &#x27;not enough data&#x27; until a minimum count, and stop experiments when results are clear.</li></ul></section>
 <section><h2>Screens</h2><div class="shots"><div class="shot" role="img" aria-label="Screenshot placeholder: Builder in preview mode (crop address bar)">Screenshot needed: Builder in preview mode (crop address bar)</div></div></section>
 <p><a class="btn" href="../../index.html#work">Back to all work</a></p>
 </main>

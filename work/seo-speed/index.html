@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEO and site speed | Osama Ibrahim</title>
-<meta name="description" content="Faster pages, guide page waves and Korean companion pages for Korean families.">
+<meta name="description" content="Moved an old PHP server to PHP-FPM with OPcache, about halved phone first paint on blog posts, and added Korean companion pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,13 +19,16 @@
 <main id="main" class="wrap">
 <p class="crumb"><a href="../../index.html#work">Work</a> / SEO and site speed</p>
 <h1>SEO and site speed</h1>
-<p class="lead">Faster pages, guide page waves and Korean companion pages for Korean families.</p>
-<section><h2>Business problem</h2><p>Pages were slow on phones and search traffic was flat outside the US.</p></section>
-<section><h2>What I built</h2><ul><li>Moved the server to PHP-FPM with OPcache.</li><li>Guide pages added and upgraded in waves.</li><li>Korean pages linked to their English pages with language tags.</li><li>Sitemap URLs pushed to search engines by API.</li></ul></section>
+<p class="lead">Moved an old PHP server to PHP-FPM with OPcache, about halved phone first paint on blog posts, and added Korean companion pages.</p>
+<section><h2>The problem and the limits</h2><p>Until November 2026 the site ran PHP 7.4 as CGI with no OPcache, so every request paid 0.3 to 0.45 seconds of PHP start-up. The database had 40 MB of buffer memory, the server logged 13 out-of-memory kills in 75 days, and it had no server backups.</p><p>On the search side, US visitors brought 44% of sessions in the last 90 days, and college pages drew 228,000 &#x27;acceptance rate&#x27; impressions in 28 days for 32 clicks.</p></section>
+<section><h2>What I built</h2><ul><li>PHP-FPM with 40 workers and OPcache.</li><li>Database buffer memory from 40 MB to 1,536 MB.</li><li>Daily and weekly server backups to Google Drive: 7 daily, 4 weekly.</li><li>Critical CSS inline on blog posts, the rest loaded without blocking.</li><li>Korean companion pages linked to their English pages with language tags; sitemap URLs pushed to Bing and IndexNow by API.</li><li>1,706 thin drill pages set to noindex.</li></ul></section>
+<section><h2>Decisions</h2><div class="decision"><p><b>Chose:</b> Faster origin and lighter pages first.</p><p><b>Instead of:</b> Caching full HTML at the CDN edge.</p><p><b>Why:</b> Pages carry a per-visitor session cookie, a form token, a server-side view count and server-side A/B assignment. Cached HTML would hand one visitor&#x27;s state to the next. A safe version, for cookie-less blog and college pages only, waits for a re-measure.</p></div><div class="decision"><p><b>Chose:</b> A title test: 20 college pages offer the on-page SAT checker in the title instead of the acceptance rate, against 20 control pages.</p><p><b>Instead of:</b> Rewriting all college titles at once.</p><p><b>Why:</b> A split shows whether the new title earns clicks before every page changes.</p></div></section>
+<section><h2>What went wrong, and what changed</h2><div class="incident"><p><b>What happened:</b> With OPcache on, a page hit within 2 seconds of an upload could render the old template, and blog posts then kept that stale HTML in the app cache.</p><p><b>What changed:</b> Deploys now upload, wait 3 seconds, then clear compiled views.</p></div><div class="incident"><p><b>What happened:</b> The site&#x27;s indexed total fell from 5,800 to 4,288 and looked like deindexing.</p><p><b>What changed:</b> I checked by sitemap: blog posts went up from 907 to 949 in the same weeks, so the drop sat outside the blog.</p></div></section>
+<section><h2>How I proved it works</h2><ul><li>Before and after measured on origin first byte and phone lab first paint.</li><li>Rollback for the PHP change is one setting.</li></ul></section>
+<section><h2>Results</h2><ul><li>Origin first byte: 0.45 to 0.59 s before, 0.21 to 0.24 s after <span class="src">(server measurements, Nov 17, 2026)</span></li><li>Phone first paint on posts: 3.6 to 4.0 s before, 1.9 to 2.1 s after <span class="src">(lab test, Nov 2026)</span></li><li>Indexed blog posts: 907 to 949 in three weeks <span class="src">(Google Search Console, Oct 23 to Nov 13, 2026)</span></li><li>1,198 published articles, 42 of them in Korean <span class="src">(site database, Dec 4, 2026)</span></li><li>350,000+ users in 2026, 2.5x 2025; monthly users rose from 20,931 in June to 76,325 in October <span class="src">(GA4, Jan 1 to Dec 3, 2026)</span></li><li>College title test: result not read yet</li></ul><p class="note">Numbers as of December 2026. The source sits next to each one.</p></section>
 <section><h2>My role</h2><p>Founder-engineer and SEO lead.</p></section>
-<section><h2>Tech</h2><p>PHP, Laravel, Cloudflare, Search Console, IndexNow</p></section>
-<section><h2>Impact</h2><ul><li>Server response time: 0.45 s to about 0.22 s.</li><li>Phone first paint on posts: 3.6 to 4.0 s, then 1.9 to 2.1 s.</li><li>Indexed posts: 907 to 949 in three weeks.</li><li>42 Korean pages live.</li><li>1,198 published articles.</li><li>350,000+ users in 2026 (GA4), 2.5x the 2025 figure; monthly users grew 3.6x from June to October 2026; visitors from 190+ countries.</li></ul><p class="note">Numbers as of December 2026.</p></section>
-<section><h2>What I would do next</h2><ul><li>Measure sign-ups per guide page, not just clicks.</li></ul></section>
+<section><h2>Tech</h2><p>PHP 7.4, PHP-FPM, OPcache, Laravel, Cloudflare, Search Console, IndexNow</p></section>
+<section><h2>What I would do next</h2><ul><li>Read the college title test and roll out or revert.</li><li>Measure sign-ups per guide page, not only clicks.</li></ul></section>
 <section><h2>Screens</h2><div class="shots"><div class="shot" role="img" aria-label="Screenshot placeholder: Before/after speed chart">Screenshot needed: Before/after speed chart</div><div class="shot" role="img" aria-label="Screenshot placeholder: English and Korean page pair">Screenshot needed: English and Korean page pair</div></div></section>
 <p><a class="btn" href="../../index.html#work">Back to all work</a></p>
 </main>
